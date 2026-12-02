@@ -19,13 +19,13 @@ public class Book {
     @NotBlank(message="The isbn cannot be blank")
     private String isbn;
     @NotNull(message="the publication year cannot be null")
-    private int publicationYear;
+    private Integer publicationYear;
     private boolean available;
 
     public Book() {
     }
 
-    public Book(boolean available, int publicationYear, String isbn, String title) {
+    public Book(boolean available, Integer publicationYear, String isbn, String title) {
         this.available = available;
         this.publicationYear = publicationYear;
         this.isbn = isbn;
@@ -46,10 +46,10 @@ public class Book {
         this.isbn = isbn;
     }
 
-    public int getPublicationYear() {
+    public Integer getPublicationYear() {
         return publicationYear;
     }
-    public void setPublicationYear(int publicationYear) {
+    public void setPublicationYear(Integer publicationYear) {
         this.publicationYear = publicationYear;
     }
 
