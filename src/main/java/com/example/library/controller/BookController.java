@@ -1,5 +1,7 @@
 package com.example.library.controller;
 
+import com.example.library.dto.BookRequest;
+import com.example.library.dto.BookResponse;
 import com.example.library.model.Book;
 import com.example.library.service.BookService;
 import jakarta.validation.Valid;
@@ -20,32 +22,32 @@ public class BookController {
     }
 
     @GetMapping
-    public List<Book> findAll() {
+    public List<BookResponse> findAll() {
         return service.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Book> findById(@PathVariable Long id) {
-        Book existing = service.findById(id);
-        if (existing == null) {
+    public ResponseEntity<BookResponse> findById(@PathVariable Long id) {
+        BookResponse response = service.findById(id);
+        if (response == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(existing);
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping
-    public ResponseEntity<Book> create(@Valid @RequestBody Book book) {
-        Book saved = service.create(book);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    public ResponseEntity<BookResponse> create(@Valid @RequestBody BookRequest request) {
+        BookResponse response = service.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Book> update(@PathVariable Long id, @Valid @RequestBody Book book) {
-        Book existing = service.update(id, book);
-        if (existing == null) {
+    public ResponseEntity<BookResponse> update(@PathVariable Long id, @Valid @RequestBody BookRequest request) {
+        BookResponse response = service.update(id, request);
+        if (response == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(existing);
+        return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{id}")

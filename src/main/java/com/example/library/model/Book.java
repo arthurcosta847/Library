@@ -12,24 +12,29 @@ public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
-    @NotBlank(message="The title cannot be blank")
     private String title;
-    @NotBlank(message="The isbn cannot be blank")
     private String isbn;
-    @NotNull(message="the publication year cannot be null")
     private Integer publicationYear;
-    private boolean available;
+    private Boolean available;
 
     public Book() {
     }
 
-    public Book(boolean available, Integer publicationYear, String isbn, String title) {
+    public Book(Boolean available, Integer publicationYear, String isbn, String title) {
         this.available = available;
         this.publicationYear = publicationYear;
         this.isbn = isbn;
         this.title = title;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getTitle() {
@@ -53,7 +58,7 @@ public class Book {
         this.publicationYear = publicationYear;
     }
 
-    public boolean isAvailable() {
+    public Boolean isAvailable() {
         return available;
     }
     public void setAvailable(boolean available) {
