@@ -41,7 +41,12 @@ public class BookService {
         book.setTitle(request.title());
         book.setIsbn(request.isbn());
         book.setPublicationYear(request.publicationYear());
-        book.setAvailable(request.available());
+
+        if(request.available() == null){
+            book.setAvailable(true);
+        } else {
+            book.setAvailable(request.available());
+        }
 
         Book saved = repository.save(book);
         return toResponse(saved);
